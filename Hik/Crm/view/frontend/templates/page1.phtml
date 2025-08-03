@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CRM Leads & Prospects</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div style="text-align: center; margin-bottom: 18px;">
+      <h3 style="font-size: 25px; padding-right: 40px; font-weight: bold;">HIKMADH</h3>
+      <img style="max-width: 100%; padding-right: 40px"
+           src="https://via.placeholder.com/120x40?text=LOGO" alt="Logo" />
+    </div>
+
+    <div class="icon-bar">
+      <i class="fas fa-home" title="Home"></i>
+      <i class="fas fa-question-circle" title="Help"></i>
+      <i class="fas fa-sync-alt" title="Refresh"></i>
+      <i class="fas fa-cog" title="Settings"></i>
+      <i class="fas fa-power-off" title="Logout"></i>
+    </div>
+
+    <section style="margin-top: 30px;">
+      <h4 style="color: #ffae42; font-size: 20px; padding-left: 10px;">SALES</h4>
+      <ul style="list-style: none; padding-left: 0;">
+        <li><i class="fa fa-address-card"></i>CRM</li>
+        <li><i class="fa fa-quote-right"></i>Quotes</li>
+        <li><i class="fa fa-box"></i>Orders</li>
+        <li><i class="fa fa-file-invoice"></i>Invoices</li>
+        <li><i class="fa fa-sync"></i>Recovery</li>
+        <li><i class="fa fa-headset"></i>Support</li>
+        <li><i class="fa fa-users"></i>Customers</li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="header">
+      <h1>Leads & Prospects</h1>
+      <div class="actions">
+        <input type="text" placeholder="Search">
+        <form id="import-form" action="your-upload-url" method="post" enctype="multipart/form-data" style="display: none;">
+          <input type="file" id="import-file" name="import_file" onchange="document.getElementById('import-form').submit();" />
+        </form>
+        <a class="btn orange" href="<?= $block->getUrl('crm/index/insert'); ?>">+ Add Lead</a>
+        <button class="btn" onclick="document.getElementById('import-file').click();">Import</button>
+        <button class="btn">Customize</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <button class="btn active">All Leads</button>
+      <button class="btn">Raw</button>
+      <button class="btn">New</button>
+      <button class="btn">Proposal</button>
+      <button class="btn">Demo</button>
+    </div>
+
+    <!-- Leads Table -->
+    <table class="leads-table">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Customer Name</th>
+          <th>Contact</th>
+          <th>Email</th>
+          <th>Lead Status</th>
+          <th>Lead Source</th>
+          <th>Country</th>
+          <th>State</th>
+          <th>City</th>
+          <th>Requirements</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      <?php
+      $i = 1;
+      $collection = $block->getResult();
+      if ($collection && count($collection)):
+          foreach ($collection as $item):
+      ?>
+        <tr>
+          <td><?= $i++ ?></td>
+          <td><?= $item->getData('name'); ?></td>
+          <td><?= $item->getData('contact'); ?></td>
+          <td><?= $item->getData('email'); ?></td>
+          <td><?= $item->getData('lead_status'); ?></td>
+          <td><?= $item->getData('lead_source'); ?></td>
+          <td><?= $item->getData('country'); ?></td>
+          <td><?= $item->getData('state'); ?></td>
+          <td><?= $item->getData('city'); ?></td>
+          <td><?= $item->getData('requirements'); ?></td>
+          <td><?= $item->getData('notes'); ?></td>
+          <td>
+            <button class="icon-btn"><i class="fas fa-edit"></i></button>
+            <button class="icon-btn green"><i class="fab fa-whatsapp"></i></button>
+          </td>
+        </tr>
+      <?php
+          endforeach;
+      else:
+      ?>
+        <tr>
+          <td colspan="12">No leads found.</td>
+        </tr>
+      <?php endif; ?>
+      </tbody>
+    </table>
+
+    <footer class="pagination">
+      <button>&laquo;</button>
+      <button class="active">1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>&raquo;</button>
+    </footer>
+  </main>
+</div>
+</body>
+
+<!-- Styles -->
+<style>
+/* (keep all your original CSS from previous message — not repeated here for brevity) */
+</style>
